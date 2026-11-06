@@ -23,7 +23,7 @@ export function validateClaimsEdition(value: unknown, manifest: Manifest, manife
   if (artifact.edition_version !== 1 || artifact.label !== 'computed overlap, no model call' ||
       !isDeepStrictEqual(artifact.provenance, provenance(manifest, manifestHash)) || !isDeepStrictEqual(artifact.threshold, frozen) || !Array.isArray(artifact.rows)) throw new Error('stale claims edition/provenance; preserve it and review a new edition explicitly');
   const rows = artifact.rows as ClaimRow[];
-  const expected = new Map(manifest.sources.flatMap((s) => ['known_good', ...MUTATION_TYPES].map((type) => [`${s.id}|${type}`, s.split] as const)));
+  const expected = new Map<string, string>(manifest.sources.flatMap((s) => ['known_good', ...MUTATION_TYPES].map((type) => [`${s.id}|${type}`, s.split])));
   if (rows.length !== expected.size) throw new Error('incomplete claims edition; preserve evidence');
   for (const row of rows) {
     const key = `${row?.source_id}|${row?.type}`;

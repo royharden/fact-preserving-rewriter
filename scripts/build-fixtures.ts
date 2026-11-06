@@ -31,7 +31,7 @@ const KINDS: Record<string, FactKind> = { n: 'number', d: 'date', e: 'entity', q
 export function parseGoldMarkup(markup: string): { text: string; gold: GoldFact[] } {
   let text = '', cursor = 0;
   const gold: GoldFact[] = [], counters: Record<string, number> = {};
-  for (const m of markup.matchAll(/\[\[([ndeqv]):([^\[\]]+)\]\]/g)) {
+  for (const m of markup.matchAll(/\[\[([ndeqv]):([^[\]]+)\]\]/g)) {
     text += markup.slice(cursor, m.index);
     const start = text.length, tag = m[1], raw = m[2];
     text += raw;

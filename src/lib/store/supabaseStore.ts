@@ -24,10 +24,12 @@ function checked<T>(reply: { data: T; error: { message: string } | null }): T {
 export function createSupabaseStore(client: SupabaseClient, options: { expectedUserId?: string } = {}): SupabaseStore {
   let signingIn: Promise<string> | null = null;
   async function userId(): Promise<string> {
-    const session = checked(await client.auth.getSession());
-    if (session.session) {
-      if (options.expectedUserId && session.session.user.id !== options.expectedUserId) throw new Error('approved_eval_identity_mismatch');
-      return session.session.user.id;
+    const reply = await client.auth.getSession();
+    if (reply.error) throw new Error(reply.error.message);
+    const session = reply.data.session;
+    if (session) {
+      if (options.expectedUserId && session.user.id !== options.expectedUserId) throw new Error('approved_eval_identity_mismatch');
+      return session.user.id;
     }
     if (options.expectedUserId) throw new Error('approved_eval_session_required');
     signingIn ??= (async () => {

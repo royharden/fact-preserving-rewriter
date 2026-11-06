@@ -86,7 +86,7 @@ function protectedHits(text: string, opts: ExtractOptions, claimed: readonly Spa
 }
 
 /** True when the gap between two tokens joins them into one run (a single space). */
-const joins = (text: string, a: Tok, b: Tok): boolean => /^[  ]$/.test(text.slice(a.end, b.start));
+const joins = (text: string, a: Tok, b: Tok): boolean => /^[ \u00A0]$/.test(text.slice(a.end, b.start));
 
 export function findEntities(text: string, claimed: readonly Span[], opts: ExtractOptions): Candidate[] {
   const out = protectedHits(text, opts, claimed);
