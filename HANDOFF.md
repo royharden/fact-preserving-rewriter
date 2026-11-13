@@ -7,3 +7,10 @@ Service work `fact-rewriter-phase-b-001` depends on accepted activation `fact-re
 The carried behavior check is `npm test`. The parent commit already sets Vitest `testTimeout` to 30000 so the parity and corpus tests can finish on a loaded host. Nineteen npm audit findings and the ESLint 9.12.0 deprecation warning remain. This commit does not change dependencies or product behavior.
 
 Not in this slice: push, eval, held-out, live or paid model calls, Deno deploy, Supabase, browser gold, a dev server, and `bolt-changelog-upgrade-advisor`. No hook is installed in this public tree. Exact-session autosave is the `AGENTS.md` boot policy, with `--format both` and the wrapper destination above.
+
+## 2026-11-12 conversion journey
+
+Dirty Mode is OFF for this run. Historical construction records that left Dirty Mode active stay historical.
+
+`openFileLocalStore` persists the shipped Offline Demo run in a JSON file. `npm test` includes `tests/lib/store/durableFile.test.ts`. `npx tsx scripts/durable-local-journey.ts <store.json>` writes once and reloads the same run id on a later process. Continue from `START.md`.
+
