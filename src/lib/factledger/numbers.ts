@@ -213,11 +213,11 @@ function parseSide(text: string, pos: number): Side | null {
   if (!percent && !currency) {
     const ord = atom.spelled ? null : at(ORDINAL_Y, text, end);
     const abbr = ord ? null : at(UNIT_ABBR_Y, text, end);
-    // one-letter units (s, h, m, x) must be attached ("30s", "24h", "3x"); a bare "s" is never a decade ("1990s")
+    // one-letter units (s, h, m, x) must be attached ("30s", "24h", "3x"); attached s after 4+ digits is a decade ("1990s")
     const abbrOk =
       abbr !== null &&
       !(abbr[0].startsWith(' ') && /^[shmx]$/.test(abbr[1])) &&
-      !(abbr[1] === 's' && (atom.value.length > 3 || atom.magExp > 0 || /^[1-9]0$/.test(atom.value)));
+      !(abbr[1] === 's' && (atom.value.length > 3 || atom.magExp > 0));
     const uw = ord || abbrOk ? null : at(UNIT_WORD_Y, text, end);
     if (ord) {
       unit = 'ordinal';

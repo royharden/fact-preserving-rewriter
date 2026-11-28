@@ -67,8 +67,8 @@
       "copied_sha256": "402d0dec98e4836cd2ab7694a33979a046eb653f75b2b8239c5ff51c2f001ccd"
     },
     "lib/factledger/entities.ts": {
-      "source_sha256": "c49f91a3f4ad3a6badcf42c8b0d5068d01c859029280d6152eee591334c0e77b",
-      "copied_sha256": "31bfa7c2fadbe836e6a46879d53a4aa9d750374f07057074567b33f7217fe0cd"
+      "source_sha256": "1284813af5615acf55f9cabdb061119f31bdbc525bdfc45f9ecdaa9390481954",
+      "copied_sha256": "1702c7cb426a87a09f8b84aea50e122f723a1aeccdcdb8b587d2bb1116eddd2b"
     },
     "lib/factledger/extract.ts": {
       "source_sha256": "f2baa08be11020e2f9514742338bc519a41d9b707a56d096c81477a643ec94ef",
@@ -83,8 +83,8 @@
       "copied_sha256": "31f674f483270f4e46908e4630cbaa9b5ac373c04714901105597b7d278cc4a6"
     },
     "lib/factledger/numbers.ts": {
-      "source_sha256": "a59f0cb0a2e9bd687969fa7bbbf429bd47a658821b11d1d1acaa6272ff52862c",
-      "copied_sha256": "9238e223aa7cc81eec09d4643dbf61f88ac3f49ee3a6d22cf85814d849ef2db8"
+      "source_sha256": "541e192b658014d8784e6fa1b7d95d457b60d727335869577cbb50fece67ac50",
+      "copied_sha256": "dc14223111d64da0f938fc3bc541c4de776f0c68723efb25bdffa5632f412639"
     },
     "lib/factledger/quotes.ts": {
       "source_sha256": "95de2c995a8c3583dcfc04d5341cedfcc13acf09ff84bfb2c4e95a94c8cd5571",
@@ -219,7 +219,7 @@
       "copied_sha256": "6490516aa979e9f93fd8b182f6772f262f2fe3410e685be98f5ec4e445cf19dd"
     },
     "lib/text/segment.ts": {
-      "source_sha256": "01aa2d857d5a586f388370aac339e9f11b5ead2784a0ee83d5d2f09b10877598",
+      "source_sha256": "a1a49eba350817aa24731238a48569e151a4464824824e9cd395b688ed717da6",
       "copied_sha256": "6286ae49b0196ada26a841e53c86c097b726b9ddf6d88210ab466088ad0cd91d"
     },
     "lib/text/tokens.ts": {

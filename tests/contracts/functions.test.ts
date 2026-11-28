@@ -32,7 +32,7 @@ describe('strict edge API and deployment parity', () => {
       expect(await files(local)).toEqual([...expected.copies.keys(), 'hashes.json'].sort());
       expect(JSON.parse(await readFile(join(local, 'hashes.json'), 'utf8'))).toEqual(expected.manifest);
       for (const [name, transformed] of expected.copies) {
-        const actual = await readFile(join(local, name), 'utf8');
+        const actual = (await readFile(join(local, name), 'utf8')).replace(/\r\n/g, '\n');
         expect(actual).toBe(transformed);
         expect(sha(actual)).toBe(expected.manifest.files[name].copied_sha256);
       }

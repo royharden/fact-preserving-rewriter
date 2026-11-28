@@ -9,10 +9,18 @@ import { mutate, MUTATION_TYPES } from '../../src/lib/mutators/index.ts';
 import type { FactKind } from '../../src/lib/factledger/types.ts';
 import { frozenThreshold } from './claims.ts';
 import { invoked, loadCorpus, projectPath, provenance, writeArtifact } from './common.ts';
+interface ExtractionRow { source_id: string; split: string; kind: FactKind; tp: number; predicted: number; gold: number }
+interface EvalFlag { class: string; code?: string; rewriteSpan?: { start: number; end: number } | null }
+interface GoodRow { source_id: string; split: string; hard_fail: boolean; flags: EvalFlag[] }
+interface MutationRow {
+  source_id: string; split: string; type: string; applicable: boolean; rejection?: unknown; hard: boolean; code: boolean;
+  code_overlap: boolean; code_overlap_llm: null; mutation?: unknown; flags?: EvalFlag[]; overlap_increment?: boolean;
+  whole_token_exemption_suppressed_facts?: unknown; code_recall_lost_to_exemption?: boolean;
+}
 export async function runChecks(): Promise<void> {
   const { manifest, manifestHash } = await loadCorpus();
   const threshold = await frozenThreshold(manifest, manifestHash);
-  const extraction = [], mutations = [], good = [];
+  const extraction: ExtractionRow[] = [], mutations: MutationRow[] = [], good: GoodRow[] = [];
   for (const [sourceIndex, source] of manifest.sources.entries()) {
     const referenceTime = new Date(manifest.reference_time);
     const ledger = extract(source.text, { referenceTime });

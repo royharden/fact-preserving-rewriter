@@ -14,6 +14,7 @@ export default tseslint.config(
       globals: { ...globals.browser, ...globals.node },
     },
     rules: {
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }],
       // erasable TypeScript only (Node type stripping / Deno copies)
       'no-restricted-syntax': [
         'error',

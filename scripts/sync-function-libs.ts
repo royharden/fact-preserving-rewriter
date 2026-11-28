@@ -47,9 +47,10 @@ export async function expectedCopies(root: string): Promise<{ copies: Map<string
   const copies = new Map<string, string>();
   const manifest: Manifest = { version: 1, sourceRoot: 'src', files: {} };
   for (const [name, text] of await functionSources(root)) {
-    const copy = transformSource(text, name, pins);
+    const normalized = text.replace(/\r\n/g, '\n');
+    const copy = transformSource(normalized, name, pins);
     copies.set(name, copy);
-    manifest.files[name] = { source_sha256: sha(text), copied_sha256: sha(copy) };
+    manifest.files[name] = { source_sha256: sha(normalized), copied_sha256: sha(copy) };
   }
   return { copies, manifest };
 }
