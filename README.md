@@ -2,7 +2,7 @@
 
 Rewrite English plain text or Markdown in a supplied voice, inspect preservation evidence, and record a human ruling before copying or downloading the selected output. This checks preservation against the source: lexical facts do not establish external truth or relationships between facts.
 
-**Source complete, provisioning pending, runtime unverified.** Nothing has been installed, built, typechecked, linted, tested, evaluated or app-run. Only focused source inspection, standalone file consistency/counting, and TypeScript syntax parsing occurred during construction. The syntax parser does not validate JSX, imports, types or behavior. There are no measured efficacy, cost or latency results. See [deferred validation](docs/DEFERRED-VALIDATION.md).
+**Local checks pass; provisioning pending.** As of 2026-11-28, dependencies are locked in `package-lock.json`, and `npm test` passes 253 tests across 30 files, including the offline demo run persisting across a reopened file store. `npm run build` (typecheck + Vite) passes. Backend provisioning, live model calls and evaluation have not run, and there are no measured efficacy, cost or latency results. See [deferred validation](docs/DEFERRED-VALIDATION.md).
 
 The source contains a React 18 / TypeScript / Vite review workspace, shared checking and repair code, local demo persistence, Supabase-compatible persistence, SQL security/accounting definitions, two Deno function handlers, synthetic fixtures and an evaluation harness. Backend resources have not been provisioned. [BOLT-HANDOFF.md](BOLT-HANDOFF.md) is the single provisioning inventory and currently supplies an inspection/preparation prompt only.
 
@@ -38,12 +38,12 @@ The product/import root is this directory. Paths below describe existing source;
 | `docs/`, `BOLT-HANDOFF.md` | Design, limitations, pending validation and infrastructure inventory |
 | `package.json`, `tsconfig*.json`, `vite.config.ts`, `vitest.config.ts`, `eslint.config.js`, `index.html`, `.env.example` | Pinned package/configuration source; no `package-lock.json` yet |
 
-## Future local validation and run sequence
+## Local validation and run sequence
 
-These steps are for after the static construction restriction closes; none ran during construction. Use Node with WebCrypto and `module.stripTypeScriptTypes` support (the syntax tool requires Node 22.13+/23.2+; Node 24 was used for source parsing). Dependency resolution against the exact pins remains unverified. From this root:
+Use Node with WebCrypto and `module.stripTypeScriptTypes` support (the syntax tool requires Node 22.13+/23.2+; Node 24 was used for source parsing). From this root:
 
 ```sh
-npm install
+npm ci
 npm ls --depth=0
 npm run typecheck
 npx tsc --noEmit -p tsconfig.node.json
@@ -53,7 +53,7 @@ npm run build
 deno check supabase/functions/rewrite/index.ts supabase/functions/judge/index.ts
 ```
 
-The first authorized install creates `package-lock.json`; review and commit it with any necessary compatibility fixes. Subsequent clean installs use `npm ci`. Build output is `dist/`. Validate SQL on an isolated Supabase-compatible database and complete the auth/RLS/concurrency checks in [deferred validation](docs/DEFERRED-VALIDATION.md) before relying on live enforcement.
+Build output is `dist/`. Validate SQL on an isolated Supabase-compatible database and complete the auth/RLS/concurrency checks in [deferred validation](docs/DEFERRED-VALIDATION.md) before relying on live enforcement.
 
 Then run `npm run fixtures`, inspect the generated manifest/annotations, run `npm run sync:functions` and its parity test, and run `npm run recordings`. Inspect recording identities and change `MOCK_SOURCE` in `src/lib/providers/mock.ts` from `scripted` to `recordings` only when ready to verify that mode. A missing/stale key must throw `MockRecordingMissing`, with no fallback. Re-run relevant tests and build after this source change. Recordings generated from scripts remain mock data.
 
